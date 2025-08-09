@@ -1,0 +1,6 @@
+{
+  "svg": "/mnt/data/club_dorado_assets/club_dorado_logo.svg",
+  "login_loop": "/mnt/data/club_dorado_assets/login_loop.wav",
+  "win_chime": "/mnt/data/club_dorado_assets/win_chime.wav",
+  "notes": "SVG is vector and editable. WAV files are short synthesized royalty-free loops for demo use."
+}

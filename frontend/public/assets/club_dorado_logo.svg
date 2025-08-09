@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="400" viewBox="0 0 1400 400">
+  <defs>
+    <linearGradient id="g1" x1="0" x2="1">
+      <stop offset="0" stop-color="#ffe9a0"/>
+      <stop offset="0.5" stop-color="#f5c259"/>
+      <stop offset="1" stop-color="#b8860b"/>
+    </linearGradient>
+    <linearGradient id="g2" x1="0" x2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#ddd"/>
+    </linearGradient>
+    <filter id="emboss" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="2" result="blur"/>
+      <feSpecularLighting in="blur" surfaceScale="4" specularConstant="0.8" specularExponent="20" result="spec">
+        <fePointLight x="-5000" y="-10000" z="20000"/>
+      </feSpecularLighting>
+      <feComposite in="spec" in2="SourceGraphic" operator="in" result="lit"/>
+      <feMerge>
+        <feMergeNode in="lit"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="6" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <style>
+      .eng { font-family: 'Cinzel', 'Georgia', serif; font-weight: 700; font-size: 72px; fill: url(#g1); }
+      .dev { font-family: 'Noto Sans Devanagari', serif; font-weight: 700; font-size: 48px; fill: url(#g2); }
+      .subtitle { font-family: 'Segoe UI', 'Arial'; font-size:18px; fill:#f8f4f0; opacity:0.9; }
+    </style>
+  </defs>
+
+  <!-- background transparent -->
+  <rect width="100%" height="100%" fill="none"/>
+
+  <!-- crown emblem -->
+  <g transform="translate(80,40) scale(1.05)">
+    <path d="M120 20 L150 80 L200 40 L240 80 L270 20 L200 140 Z" fill="url(#g1)" stroke="#fff9d6" stroke-opacity="0.2" stroke-width="3" filter="url(#glow)" />
+    <circle cx="200" cy="40" r="10" fill="#fff" opacity="0.9"/>
+    <path d="M60 140 Q140 20 240 140 L200 170 L160 140 Z" fill="#b8860b" opacity="0.12"/>
+  </g>
+
+  <!-- English name -->
+  <text x="300" y="135" class="eng" filter="url(#emboss)">Club Dorado</text>
+
+  <!-- Devanagari -->
+  <text x="300" y="185" class="dev" filter="url(#emboss)">क्लब डोरेडो</text>
+
+  <!-- subtitle -->
+  <text x="300" y="210" class="subtitle">Royal virtual casino • सिर्फ वर्चुअल ₹</text>
+
+  <!-- decorative palace silhouette (simple) -->
+  <g transform="translate(980,30) scale(0.85)" opacity="0.08" fill="#fff">
+    <path d="M0 120 L40 40 L80 120 L120 70 L160 130 L200 50 L240 120 L240 140 L0 140 Z"/>
+  </g>
+</svg>
